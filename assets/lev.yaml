@@ -1,0 +1,50 @@
+# test-flutter/lev.yaml
+# agentUrl: http://192.168.100.4:5000
+requires:
+  - service: test-api
+    preferred: resolver      # Try direct connection first
+    timeoutMs: 5000
+    required: true
+    security:
+      trustMode: permissive
+
+
+# graph
+# requires:
+#   - service: users-api
+#     preferred: resolver
+#     timeoutMs: 5000
+#     required: true
+#     protocol: graphql
+#     security:
+#       trustMode: strict
+
+# gRPC
+# requires:
+#   - service: billing-api
+#     preferred: proxy
+#     timeoutMs: 4000
+#     required: true
+#     protocol: grpc
+#     security:
+#       trustMode: permissive
+
+# Mixed:
+# requires:
+#   - service: users-api
+#     protocol: graphql
+#     preferred: resolver
+#     timeoutMs: 5000
+#     required: true
+
+#   - service: billing-api
+#     protocol: grpc
+#     preferred: proxy
+#     timeoutMs: 3000
+#     required: true
+
+#   - service: audit-log
+#     protocol: rest
+#     preferred: resolver
+#     timeoutMs: 2000
+#     required: false
